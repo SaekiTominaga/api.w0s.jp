@@ -2,190 +2,143 @@ import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { env } from '@w0s/env-value-type';
 import app from '../app.ts';
-import { cors, noticeFilter, parseRequestJson } from './csp.ts';
+import { cors, filterCspViolation, filterNotice, isReportingApiV1 } from './csp.ts';
 
 const origin = env('CSP_ALLOW_ORIGINS', 'string[]').at(0)!;
 
-await test('parseRequestJson()', async (t) => {
-	await t.test('Reporting Api v1', () => {
-		const reportings = parseRequestJson(
-			[
+await test('isReportingApiV1()', async (t) => {
+	await t.test('ReportingApiV1', () => {
+		assert.equal(isReportingApiV1([]), true);
+	});
+
+	await t.test('ReportingApiSafari', () => {
+		assert.equal(
+			isReportingApiV1({
+				type: `csp-violation`,
+				url: '',
+				body: {
+					documentURL: '',
+					effectiveDirective: '',
+					originalPolicy: '',
+					disposition: 'enforce',
+					statusCode: 0,
+				},
+			}),
+			false,
+		);
+	});
+
+	await t.test('ReportUri', () => {
+		assert.equal(
+			isReportingApiV1({
+				'csp-report': {
+					'document-uri': '',
+					'violated-directive': '',
+					'original-policy': '',
+				},
+			}),
+			false,
+		);
+	});
+});
+
+await test('filterCspViolation()', () => {
+	const reportings = filterCspViolation([
+		{
+			age: 0,
+			body: {
+				documentURL: 'https://example.com/1',
+				referrer: 'referrer',
+				blockedURL: 'blockedURL',
+				effectiveDirective: 'effectiveDirective',
+				originalPolicy: 'originalPolicy',
+				sourceFile: 'sourceFile',
+				sample: 'sample',
+				disposition: 'enforce',
+				statusCode: 11,
+				lineNumber: 12,
+				columnNumber: 13,
+			},
+			type: 'csp-violation',
+			url: 'https://example.com/2',
+			user_agent: 'UA1',
+		},
+		{
+			age: 99,
+			body: {
+				key1: 'foo',
+				key2: 'bar',
+			},
+			type: 'another-type',
+			url: 'https://example.com/3',
+			user_agent: 'UA2',
+		},
+	]);
+
+	assert.deepEqual(reportings, [
+		{
+			age: 0,
+			body: {
+				documentURL: 'https://example.com/1',
+				referrer: 'referrer',
+				blockedURL: 'blockedURL',
+				effectiveDirective: 'effectiveDirective',
+				originalPolicy: 'originalPolicy',
+				sourceFile: 'sourceFile',
+				sample: 'sample',
+				disposition: 'enforce',
+				statusCode: 11,
+				lineNumber: 12,
+				columnNumber: 13,
+			},
+			type: 'csp-violation',
+			url: 'https://example.com/2',
+			user_agent: 'UA1',
+		},
+	]);
+});
+
+await test('filterNotice()', async (t) => {
+	await t.test('enforce', () => {
+		assert.equal(
+			filterNotice([
 				{
 					age: 0,
 					body: {
-						documentURL: 'https://example.com/1',
-						referrer: 'referrer',
-						blockedURL: 'blockedURL',
+						documentURL: 'http://example.com/documentURL',
 						effectiveDirective: 'effectiveDirective',
 						originalPolicy: 'originalPolicy',
-						sourceFile: 'sourceFile',
-						sample: 'sample',
 						disposition: 'enforce',
-						statusCode: 11,
-						lineNumber: 12,
-						columnNumber: 13,
-					},
-					type: 'csp-violation',
-					url: 'https://example.com/2',
-					user_agent: 'UA1',
-				},
-				{
-					age: 99,
-					body: {
-						key1: 'foo',
-						key2: 'bar',
-					},
-					type: 'another-type',
-					url: 'https://example.com/3',
-					user_agent: 'UA2',
-				},
-			],
-			{
-				contentType: 'application/reports+json',
-				ua: 'UA3',
-			},
-		);
-
-		assert.deepEqual(reportings, [
-			{
-				age: 0,
-				body: {
-					documentURL: 'https://example.com/1',
-					referrer: 'referrer',
-					blockedURL: 'blockedURL',
-					effectiveDirective: 'effectiveDirective',
-					originalPolicy: 'originalPolicy',
-					sourceFile: 'sourceFile',
-					sample: 'sample',
-					disposition: 'enforce',
-					statusCode: 11,
-					lineNumber: 12,
-					columnNumber: 13,
-				},
-				type: 'csp-violation',
-				url: 'https://example.com/2',
-				user_agent: 'UA1',
-			},
-		]);
-	});
-
-	await t.test('Safari', () => {
-		const reportings = parseRequestJson(
-			{
-				body: {
-					documentURL: 'https://example.com/1',
-					effectiveDirective: 'effectiveDirective',
-					originalPolicy: 'originalPolicy',
-					disposition: 'enforce',
-					statusCode: 11,
-				},
-				type: 'csp-violation',
-				url: 'https://example.com/2',
-			},
-			{
-				contentType: 'application/csp-report',
-				ua: 'UA1',
-			},
-		);
-
-		assert.deepEqual(reportings, [
-			{
-				age: -1,
-				body: {
-					documentURL: 'https://example.com/1',
-					effectiveDirective: 'effectiveDirective',
-					originalPolicy: 'originalPolicy',
-					disposition: 'enforce',
-					statusCode: 11,
-				},
-				type: 'csp-violation',
-				url: 'https://example.com/2',
-				user_agent: 'UA1',
-			},
-		]);
-	});
-
-	await t.test('report-uri', async (t2) => {
-		await t2.test('minimum', () => {
-			const reportings = parseRequestJson(
-				{
-					'csp-report': {
-						'document-uri': 'https://example.com/',
-						'effective-directive': 'effective-directive',
-						'violated-directive': 'violated-directive',
-						'original-policy': 'original-policy',
-						'status-code': 11,
-					},
-				},
-				{
-					contentType: 'application/csp-report',
-					ua: 'UA',
-				},
-			);
-
-			assert.deepEqual(reportings, [
-				{
-					age: -1,
-					body: {
-						documentURL: 'https://example.com/',
-						effectiveDirective: 'effective-directive',
-						originalPolicy: 'original-policy',
-						disposition: undefined,
 						statusCode: 11,
 					},
 					type: 'csp-violation',
 					url: 'https://example.com/',
-					user_agent: 'UA',
+					user_agent: 'Mozilla/5.0...',
 				},
-			]);
-		});
+			]).length,
+			1,
+		);
+	});
 
-		await t2.test('all', () => {
-			const reportings = parseRequestJson(
+	await t.test('report', () => {
+		assert.deepEqual(
+			filterNotice([
 				{
-					'csp-report': {
-						'document-uri': 'https://example.com/',
-						referrer: 'referrer',
-						'blocked-uri': 'blocked-uri',
-						'effective-directive': 'effective-directive',
-						'violated-directive': 'violated-directive',
-						'original-policy': 'original-policy',
-						disposition: 'enforce',
-						'status-code': 11,
-						'script-sample': 'script-sample',
-						'source-file': 'source-file',
-						'line-number': 12,
-						'column-number': 13,
-					},
-				},
-				{
-					contentType: 'application/csp-report',
-					ua: 'UA',
-				},
-			);
-
-			assert.deepEqual(reportings, [
-				{
-					age: -1,
+					age: 0,
 					body: {
-						documentURL: 'https://example.com/',
-						referrer: 'referrer',
-						blockedURL: 'blocked-uri',
-						effectiveDirective: 'effective-directive',
-						originalPolicy: 'original-policy',
-						sourceFile: 'source-file',
-						sample: 'script-sample',
-						disposition: 'enforce',
+						documentURL: 'http://example.com/documentURL',
+						effectiveDirective: 'effectiveDirective',
+						originalPolicy: 'originalPolicy',
+						disposition: 'report',
 						statusCode: 11,
-						lineNumber: 12,
-						columnNumber: 13,
 					},
 					type: 'csp-violation',
 					url: 'https://example.com/',
-					user_agent: 'UA',
+					user_agent: 'Mozilla/5.0...',
 				},
-			]);
-		});
+			]).length,
+			0,
+		);
 	});
 });
 
@@ -239,99 +192,54 @@ await test('cors()', async (t) => {
 	});
 });
 
-await test('noticeFilter()', async (t) => {
-	await t.test('enforce', () => {
-		assert.equal(
-			noticeFilter([
+await test('app()', async (t) => {
+	await t.test('old type (no report)', async () => {
+		const res = await app.request('/report/csp', {
+			method: 'post',
+			headers: new Headers({ 'Content-Type': 'application/csp-report' }),
+			body: JSON.stringify({
+				'csp-report': {
+					'document-uri': '',
+					'violated-directive': '',
+					'original-policy': '',
+				},
+			}),
+		});
+
+		assert.equal(res.status, 204);
+		assert.equal(res.headers.get('Content-Type'), null);
+		assert.equal(await res.text(), '');
+	});
+
+	await t.test('success', async () => {
+		const res = await app.request('/report/csp', {
+			method: 'post',
+			headers: new Headers({ 'Content-Type': 'application/reports+json' }),
+			body: JSON.stringify([
 				{
 					age: 0,
 					body: {
-						documentURL: 'http://example.com/documentURL',
+						documentURL: `${origin}/documentURL`,
+						referrer: 'referrer',
+						blockedURL: 'http://example.com/blockedURL',
 						effectiveDirective: 'effectiveDirective',
 						originalPolicy: 'originalPolicy',
-						disposition: 'enforce',
+						sourceFile: 'sourceFile',
+						sample: 'sample',
+						disposition: 'disposition',
 						statusCode: 11,
+						lineNumber: 12,
+						columnNumber: 13,
 					},
 					type: 'csp-violation',
-					url: 'https://example.com/',
+					url: 'https://example.com/1',
 					user_agent: 'Mozilla/5.0...',
 				},
-			]).length,
-			1,
-		);
-	});
+			]),
+		});
 
-	await t.test('report', () => {
-		assert.deepEqual(
-			noticeFilter([
-				{
-					age: 0,
-					body: {
-						documentURL: 'http://example.com/documentURL',
-						effectiveDirective: 'effectiveDirective',
-						originalPolicy: 'originalPolicy',
-						disposition: 'report',
-						statusCode: 11,
-					},
-					type: 'csp-violation',
-					url: 'https://example.com/',
-					user_agent: 'Mozilla/5.0...',
-				},
-			]).length,
-			0,
-		);
+		assert.equal(res.status, 204);
+		assert.equal(res.headers.get('Content-Type'), null);
+		assert.equal(await res.text(), '');
 	});
-
-	await t.test('report', () => {
-		assert.deepEqual(
-			noticeFilter([
-				{
-					age: 0,
-					body: {
-						documentURL: 'http://example.com/documentURL',
-						effectiveDirective: 'effectiveDirective',
-						originalPolicy: 'originalPolicy',
-						disposition: undefined,
-						statusCode: 11,
-					},
-					type: 'csp-violation',
-					url: 'https://example.com/',
-					user_agent: 'Mozilla/5.0...',
-				},
-			]).length,
-			1,
-		);
-	});
-});
-
-await test('success', async () => {
-	const res = await app.request('/report/csp', {
-		method: 'post',
-		headers: new Headers({ 'Content-Type': 'application/reports+json' }),
-		body: JSON.stringify([
-			{
-				age: 0,
-				body: {
-					documentURL: `${origin}/documentURL`,
-					referrer: 'referrer',
-					blockedURL: 'http://example.com/blockedURL',
-					effectiveDirective: 'effectiveDirective',
-					originalPolicy: 'originalPolicy',
-					sourceFile: 'sourceFile',
-					sample: 'sample',
-					disposition: 'disposition',
-					statusCode: 11,
-					lineNumber: 12,
-					columnNumber: 13,
-				},
-				type: 'csp-violation',
-				url: 'https://example.com/1',
-				user_agent: 'Mozilla/5.0...',
-			},
-		]),
-	});
-
-	assert.equal(res.status, 204);
-	assert.equal(res.headers.get('Content-Type'), null);
-	assert.equal(await res.text(), '');
 });

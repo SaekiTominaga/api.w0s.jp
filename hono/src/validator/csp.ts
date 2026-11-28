@@ -19,4 +19,4 @@ const header = validator('header', (value): RequestHeader => {
 	};
 });
 
-export { type ContentType, header };
+export { header };
