@@ -33,5 +33,11 @@ export default defineConfig({
 				'promise/prefer-await-to-callbacks': 'off',
 			},
 		},
+		{
+			files: ['hono/src/logger.ts'],
+			rules: {
+				'typescript/no-unsafe-class-instance-assignment': 'off',
+			},
+		},
 	],
 });
