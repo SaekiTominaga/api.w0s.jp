@@ -151,7 +151,7 @@ app.onError((err, context) => {
 });
 
 /* HTTP Server */
-if (process.env['TEST'] !== 'test') {
+if (env('NODE_ENV') !== 'test') {
 	const logger = getLogger(path.basename(import.meta.url));
 
 	serve(
