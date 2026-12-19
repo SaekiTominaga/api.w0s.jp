@@ -168,7 +168,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: '=2.1.11'
-        version: 2.1.11(hono@4.13.23)
+        version: 2.1.11(hono@4.13.24)
       '@w0s/env-value-type':
         specifier: '=2.0.2'
         version: 2.0.2
@@ -179,8 +179,8 @@ importers:
         specifier: '=13.2.0'
         version: 13.2.0
       hono:
-        specifier: '=4.13.23'
-        version: 4.13.23
+        specifier: '=4.13.24'
+        version: 4.13.24
       kysely:
         specifier: '=0.29.9'
         version: 0.29.9
@@ -1123,8 +1123,8 @@ packages:
     resolution: {integrity: sha512-eSmmWE5bZTK2Nou4g0AI3zZ9rswp7GRKoKXS1BLUkvPviOqs4YTN1djQIqrXy9k5gEtdLPy86JjRwsNM9tnDcA==}
     engines: {node: '>=0.10.0'}
 
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
+  hono@4.13.24:
+    resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
     engines: {node: '>=16.9.0'}
 
   html-entities@2.6.0:
@@ -1690,9 +1690,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@hono/node-server@2.1.11(hono@4.13.23)':
+  '@hono/node-server@2.1.11(hono@4.13.24)':
     dependencies:
-      hono: 4.13.23
+      hono: 4.13.24
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
@@ -2291,7 +2291,7 @@ snapshots:
     dependencies:
       parse-passwd: 1.0.0
 
-  hono@4.13.23: {}
+  hono@4.13.24: {}
 
   html-entities@2.6.0: {}
 
