@@ -12,29 +12,29 @@ const Page: FC<Readonly<ElementParam>> = async ({ documentURL, referrer, ua }) =
 		<head>
 			<style>
 				{`
-			table {
-				border-collapse: collapse;
-			}
+					table {
+						border-collapse: collapse;
+					}
 
-			th,
-			td {
-				padding: 0.5em;
-				border: 1px solid;
-			}
+					th,
+					td {
+						padding: 0.5em;
+						border: 1px solid;
+					}
 
-			th {
-				background-color: #eee;
-				text-align: left;
-			}
+					th {
+						background-color: #eee;
+						text-align: left;
+					}
 
-			dt {
-				font-weight: bold;
-			}
+					dt {
+						font-weight: bold;
+					}
 
-			dd {
-				margin-left: 1em;
-			}
-			`}
+					dd {
+						margin-left: 1em;
+					}
+				`}
 			</style>
 		</head>
 		<body>

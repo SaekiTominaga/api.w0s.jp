@@ -47,6 +47,7 @@ const Page: FC<Readonly<ElementParam>> = async ({ reportings }) => (
 		</head>
 		<body>
 			<p>{reportings.length}件のレポート</p>
+
 			{reportings.map(async ({ body, user_agent: userAgent }, index) => (
 				<>
 					{index > 0 ? <hr /> : undefined}
