@@ -1,6 +1,6 @@
 import { inspect } from 'node:util';
-import { Hono } from 'hono';
 import { env } from '@w0s/env-value-type';
+import { Hono } from 'hono';
 import type { Variables } from '../app.ts';
 import ReportReferrerDao from '../db/Referrer.ts';
 import Mail from '../util/Mail.ts';

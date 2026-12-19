@@ -1,7 +1,7 @@
+import { env } from '@w0s/env-value-type';
 import type { Context } from 'hono';
 import type { JSX } from 'hono/jsx/jsx-runtime';
 import { type Transporter, createTransport } from 'nodemailer';
-import { env } from '@w0s/env-value-type';
 
 export default class Mail {
 	readonly #context: Context;

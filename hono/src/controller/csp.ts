@@ -1,14 +1,14 @@
 import { inspect } from 'node:util';
+import { env } from '@w0s/env-value-type';
 import { SqliteError } from 'better-sqlite3';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
-import { env } from '@w0s/env-value-type';
+import type { DCsp } from '../../../@types/dbReport.d.ts';
 import type { Variables } from '../app.ts';
 import ReportCspDao from '../db/CSP.ts';
 import Mail from '../util/Mail.ts';
 import { header as headerValidator } from '../validator/csp.ts';
 import { getElement } from '../views/mail/csp.tsx';
-import type { DCsp } from '../../../@types/dbReport.d.ts';
 
 interface CSPViolationReportBody {
 	/* https://www.w3.org/TR/2026/WD-CSP3-20261027/#reporting */
