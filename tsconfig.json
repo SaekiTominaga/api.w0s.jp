@@ -1,0 +1,15 @@
+{
+	"extends": "@w0s/tsconfig/node",
+	"include": ["hono/src/**/*.ts", "hono/src/views/**/*.tsx"],
+	"compilerOptions": {
+		/* Modules */
+		"rootDir": "hono/src",
+
+		/* Emit */
+		"outDir": "hono/dist",
+
+		/* Language and Environment */
+		"jsx": "react-jsx",
+		"jsxImportSource": "hono/jsx"
+	}
+}

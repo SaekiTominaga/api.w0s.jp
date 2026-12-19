@@ -1,11 +1,11 @@
 import { inspect } from 'node:util';
-import ejs from 'ejs';
 import { Hono } from 'hono';
 import { env } from '@w0s/env-value-type';
 import type { Variables } from '../app.ts';
 import ReportReferrerDao from '../db/Referrer.ts';
 import Mail from '../util/Mail.ts';
 import { json as jsonValidator } from '../validator/referrer.ts';
+import { getElement } from '../views/mail/referrer.tsx';
 
 /* ===== リファラーエラー ===== */
 export const referrerApp = new Hono<{ Variables: Variables }>().post(jsonValidator, async (context) => {
@@ -33,13 +33,14 @@ export const referrerApp = new Hono<{ Variables: Variables }>().post(jsonValidat
 		});
 
 		/* メール通知 */
-		const html = await ejs.renderFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/mail/referrer.ejs`, {
-			documentURL: documentURL,
-			referrer: referrer,
-			ua: ua,
-		});
-
-		await new Mail().sendHtml(env('REFERRER_MAIL_TITLE'), html);
+		await new Mail(context).sendHtml(
+			env('REFERRER_MAIL_TITLE'),
+			getElement({
+				documentURL: documentURL,
+				referrer: referrer,
+				ua: ua,
+			}),
+		);
 	} else {
 		logger.info('重複データにつき DB 登録スルー');
 	}

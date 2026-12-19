@@ -1,6 +1,5 @@
 import { inspect } from 'node:util';
 import { SqliteError } from 'better-sqlite3';
-import ejs from 'ejs';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { env } from '@w0s/env-value-type';
@@ -8,6 +7,7 @@ import type { Variables } from '../app.ts';
 import ReportCspDao from '../db/CSP.ts';
 import Mail from '../util/Mail.ts';
 import { header as headerValidator } from '../validator/csp.ts';
+import { getElement } from '../views/mail/csp.tsx';
 import type { DCsp } from '../../../@types/dbReport.d.ts';
 
 interface CSPViolationReportBody {
@@ -19,7 +19,7 @@ interface CSPViolationReportBody {
 	originalPolicy: string; // 元のポリシー
 	sourceFile?: string | null;
 	sample?: string | null; // 違反の原因となったインラインスクリプト、イベントハンドラー、またはスタイルの最初の40文字
-	disposition: 'enforce' | 'report';
+	disposition: string; // 本来は 'enforce' | 'report' だが実際はそれ以外の値が来ることもある
 	statusCode: number;
 	lineNumber?: number | null;
 	columnNumber?: number | null;
@@ -154,11 +154,12 @@ const cspApp = new Hono<{ Variables: Variables }>().post(headerValidator, async 
 	const noticeList = filterNotice(reportingDataCsp);
 	if (noticeList.length > 0) {
 		/* メール通知 */
-		const html = await ejs.renderFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/mail/csp.ejs`, {
-			reportings: noticeList,
-		});
-
-		await new Mail().sendHtml(env('CSP_MAIL_TITLE'), html);
+		await new Mail(context).sendHtml(
+			env('CSP_MAIL_TITLE'),
+			getElement({
+				reportings: noticeList,
+			}),
+		);
 	}
 
 	return new Response(undefined, {
@@ -166,4 +167,5 @@ const cspApp = new Hono<{ Variables: Variables }>().post(headerValidator, async 
 	});
 });
 
+export type { ReportingApiV1CSP };
 export { isReportingApiV1, filterCspViolation, filterNotice, cors, cspApp };

@@ -9,6 +9,12 @@ export default defineConfig({
 	},
 	overrides: [
 		{
+			files: ['*.tsx'],
+			rules: {
+				'typescript/prefer-readonly-parameter-types': 'off',
+			},
+		},
+		{
 			files: ['hono/src/app.ts', 'hono/src/logger.ts'],
 			rules: {
 				'node/no-process-env': 'off',

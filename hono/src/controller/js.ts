@@ -1,10 +1,10 @@
-import ejs from 'ejs';
 import { Hono } from 'hono';
 import { env } from '@w0s/env-value-type';
 import type { Variables } from '../app.ts';
 import ReportJsDao from '../db/JS.ts';
 import Mail from '../util/Mail.ts';
 import { json as jsonValidator } from '../validator/js.ts';
+import { getElement } from '../views/mail/js.tsx';
 
 /* ===== JavaScript エラー ===== */
 
@@ -39,16 +39,17 @@ export const jsApp = new Hono<{ Variables: Variables }>().post(jsonValidator, as
 		});
 
 		/* メール通知 */
-		const html = await ejs.renderFile(`${env('ROOT')}/${env('TEMPLATE_DIR')}/mail/js.ejs`, {
-			documentURL: documentURL,
-			message: message,
-			jsURL: jsURL,
-			lineNumber: lineNumber,
-			columnNumber: columnNumber,
-			ua: ua,
-		});
-
-		await new Mail().sendHtml(env('JS_MAIL_TITLE'), html);
+		await new Mail(context).sendHtml(
+			env('JS_MAIL_TITLE'),
+			getElement({
+				documentURL: documentURL,
+				message: message,
+				jsURL: jsURL,
+				lineNumber: lineNumber,
+				columnNumber: columnNumber,
+				ua: ua,
+			}),
+		);
 	} else {
 		logger.info('重複データにつき DB 登録スルー');
 	}
