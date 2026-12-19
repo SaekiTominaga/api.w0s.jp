@@ -1,5 +1,5 @@
-import { type Insertable, type Selectable, sql } from 'kysely';
 import { jsToSQLiteAssignment, jsToSQLiteComparison } from '@w0s/sqlite-utility';
+import { type Insertable, type Selectable, sql } from 'kysely';
 import type { DJs } from '../../../@types/dbReport.d.ts';
 import Database from './Database.ts';
 

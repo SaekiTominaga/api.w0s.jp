@@ -1,10 +1,16 @@
-import { type Transporter, createTransport } from 'nodemailer';
 import { env } from '@w0s/env-value-type';
+import type { Context } from 'hono';
+import type { JSX } from 'hono/jsx/jsx-runtime';
+import { type Transporter, createTransport } from 'nodemailer';
 
 export default class Mail {
+	readonly #context: Context;
+
 	readonly #transport: Transporter;
 
-	constructor() {
+	constructor(context: Context) {
+		this.#context = context;
+
 		this.#transport = createTransport({
 			port: env('MAIL_PORT', 'number'),
 			host: env('MAIL_SMTP'),
@@ -16,12 +22,14 @@ export default class Mail {
 	}
 
 	/**
-	 * エラー内容を通知
+	 * HTML メールを送信
 	 *
 	 * @param subject - メールタイトル
-	 * @param html - メール本文の HTML
+	 * @param element - メール本文の 要素
 	 */
-	async sendHtml(subject: string, html: string): Promise<void> {
+	async sendHtml(subject: string, element: JSX.Element): Promise<void> {
+		const html = `<!DOCTYPE html>${await (await this.#context.html(element)).text()}`;
+
 		await this.#transport.sendMail({
 			from: env('MAIL_FROM'),
 			to: env('NOTICE_MAIL_TO'),

@@ -1,5 +1,5 @@
-import type { Insertable } from 'kysely';
 import { jsToSQLiteAssignment } from '@w0s/sqlite-utility';
+import type { Insertable } from 'kysely';
 import type { DCsp } from '../../../@types/dbReport.d.ts';
 import Database from './Database.ts';
 

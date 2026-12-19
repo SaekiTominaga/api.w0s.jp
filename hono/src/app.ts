@@ -1,12 +1,11 @@
 import path from 'node:path';
+import { serve } from '@hono/node-server';
+import { serveStatic } from '@hono/node-server/serve-static';
+import { env } from '@w0s/env-value-type';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { HTTPException } from 'hono/http-exception';
-import { serve } from '@hono/node-server';
-import { serveStatic } from '@hono/node-server/serve-static';
 import type { Logger } from 'winston';
-import { env } from '@w0s/env-value-type';
-import { getLogger } from './logger.ts';
 import config from './config/hono.ts';
 import { cspApp } from './controller/csp.ts';
 import { domEventApp } from './controller/domEvent.ts';
@@ -14,6 +13,7 @@ import { jsApp } from './controller/js.ts';
 import { jsSampleApp } from './controller/jsSample.ts';
 import { referrerApp } from './controller/referrer.ts';
 import { referrerSampleApp } from './controller/referrerSample.ts';
+import { getLogger } from './logger.ts';
 
 interface Variables {
 	logger: Logger;

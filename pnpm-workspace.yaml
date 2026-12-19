@@ -1,6 +1,6 @@
 # Settings <https://pnpm.io/settings>
 
-## Dependency Resolution
+## Dependency Resolution Settings
 
 minimumReleaseAgeExclude:
   - '@types/*'
@@ -9,13 +9,16 @@ minimumReleaseAgeExclude:
 trustPolicy: no-downgrade
 blockExoticSubdeps: true
 
-## Dependency Hoisting Settings
+## Node-Modules & Hoisting Settings
 
 ## Peer Dependency Settings
 
 strictPeerDependencies: true
+peerDependencyRules:
+  allowedVersions:
+    stylelint-order>stylelint: '18'
 
-## CLI Settings
+## CLI & Node.js Settings
 
 engineStrict: true
 
