@@ -1,3 +1,9 @@
 {
-	"recommendations": ["editorconfig.editorconfig", "github.vscode-github-actions", "markuplint.markuplint-vscode", "oxc.oxc-vscode"]
+	"recommendations": [
+		"editorconfig.editorconfig",
+		"github.vscode-github-actions",
+		"markuplint.markuplint-vscode",
+		"oxc.oxc-vscode",
+		"stylelint.vscode-stylelint"
+	]
 }

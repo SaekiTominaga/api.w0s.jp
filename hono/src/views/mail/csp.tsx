@@ -1,6 +1,7 @@
 import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
 import type { ReportingApiV1CSP } from '../../controller/csp.ts';
+import { css } from '../../util/jsx.ts';
 
 interface ElementParam {
 	reportings: ReportingApiV1CSP[];
@@ -10,14 +11,14 @@ const Page: FC<Readonly<ElementParam>> = async ({ reportings }) => (
 	<html lang="ja">
 		<head>
 			<style>
-				{`
+				{css`
 					.disposition {
 						display: inline-block;
-						padding: 0.25em 0.5em;
 						border-radius: 0.25em;
-						color: #fff;
 						background-color: #767676;
+						padding: 0.25em 0.5em;
 						line-height: 1;
+						color: #fff;
 					}
 
 					.disposition.-enforce {
@@ -34,8 +35,8 @@ const Page: FC<Readonly<ElementParam>> = async ({ reportings }) => (
 
 					th,
 					td {
-						padding: 0.5em;
 						border: 1px solid;
+						padding: 0.5em;
 					}
 
 					th {

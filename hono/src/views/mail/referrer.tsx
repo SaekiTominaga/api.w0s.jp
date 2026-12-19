@@ -1,5 +1,6 @@
 import type { FC } from 'hono/jsx';
 import type { JSX } from 'hono/jsx/jsx-runtime';
+import { css } from '../../util/jsx.ts';
 
 interface ElementParam {
 	documentURL: string;
@@ -11,15 +12,15 @@ const Page: FC<Readonly<ElementParam>> = async ({ documentURL, referrer, ua }) =
 	<html lang="ja">
 		<head>
 			<style>
-				{`
+				{css`
 					table {
 						border-collapse: collapse;
 					}
 
 					th,
 					td {
-						padding: 0.5em;
 						border: 1px solid;
+						padding: 0.5em;
 					}
 
 					th {

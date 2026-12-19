@@ -14,6 +14,9 @@ blockExoticSubdeps: true
 ## Peer Dependency Settings
 
 strictPeerDependencies: true
+peerDependencyRules:
+  allowedVersions:
+    stylelint-order>stylelint: '18'
 
 ## CLI & Node.js Settings
 
