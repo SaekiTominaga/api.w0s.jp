@@ -185,8 +185,8 @@ importers:
         specifier: '=0.29.9'
         version: 0.29.9
       nodemailer:
-        specifier: '=10.6.6'
-        version: 10.6.6
+        specifier: '=10.6.8'
+        version: 10.6.8
       winston:
         specifier: '=3.19.0'
         version: 3.19.0
@@ -1284,8 +1284,8 @@ packages:
     resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.6:
-    resolution: {integrity: sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA==}
+  nodemailer@10.6.8:
+    resolution: {integrity: sha512-Z4WeCSM29G73P3h4ootS2M78AmFIqj5Th4mPT4oiJCZQr+UARQjS41qrqVGvdnt6roD341TXliqT0tuqD1Gg1A==}
     engines: {node: '>=20.0.0'}
 
   one-time@1.0.0:
@@ -2432,7 +2432,7 @@ snapshots:
 
   node-releases@2.0.69: {}
 
-  nodemailer@10.6.6: {}
+  nodemailer@10.6.8: {}
 
   one-time@1.0.0:
     dependencies:
