@@ -13,7 +13,7 @@ import { jsApp } from './controller/js.ts';
 import { jsSampleApp } from './controller/jsSample.ts';
 import { referrerApp } from './controller/referrer.ts';
 import { referrerSampleApp } from './controller/referrerSample.ts';
-import { getLogger } from './logger.ts';
+import loggerBase from './logger.ts';
 
 interface Variables {
 	logger: Logger;
@@ -23,7 +23,10 @@ const app = new Hono<{ Variables: Variables }>();
 
 /* Logger */
 app.use(async (context, next) => {
-	context.set('logger', getLogger(context.req.path));
+	const { req } = context;
+
+	context.set('logger', loggerBase.child({ label: req.path }));
+
 	await next();
 });
 
@@ -152,7 +155,7 @@ app.onError((err, context) => {
 
 /* HTTP Server */
 if (env('NODE_ENV') !== 'test') {
-	const logger = getLogger(path.basename(import.meta.url));
+	const logger = loggerBase.child({});
 
 	serve(
 		{
