@@ -1,0 +1,186 @@
+openapi: 3.1.2
+
+info:
+  title: api.w0s.jp
+  summary: API for Use on my personal websites
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+  version: 1.0.0
+
+servers:
+  - url: https://api.w0s.jp
+
+security: [{}]
+
+paths:
+  /report/csp:
+    post:
+      summary: Report CSP errors
+      operationId: csp
+      requestBody:
+        required: true
+        content:
+          application/reports+json:
+            schema:
+              $ref: '#/components/schemas/ReportsJson'
+      responses:
+        '204':
+          description: Successful completion
+        '400':
+          description: Validation error
+        '403':
+          description: If `body.documentURL` does not match the origin of this site
+
+  /report/domevent:
+    post:
+      summary: Report DOM events
+      operationId: domevent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DOMEvent'
+      responses:
+        '204':
+          description: Successful completion
+        '400':
+          description: Validation error
+
+  /report/js:
+    post:
+      summary: Report JavaScript errors
+      operationId: js
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JSError'
+      responses:
+        '204':
+          description: Successful completion
+        '400':
+          description: Validation error
+
+  /report/js-sample:
+    post:
+      summary: Receiving JavaScript Errors
+      description: 【API for demo pages】When a valid request is received, it simply returns a 204 response and does not report the received data.
+      operationId: js-sample
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JSError'
+      responses:
+        '204':
+          description: Successful completion
+        '400':
+          description: Validation error
+
+  /report/referrer:
+    post:
+      summary: Report referrer errors
+      operationId: referrer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReferrerError'
+      responses:
+        '204':
+          description: Successful completion
+        '400':
+          description: Validation error
+
+  /report/referrer-sample:
+    post:
+      summary: Receiving referrer Errors
+      description: 【API for demo pages】When a valid request is received, it simply returns a 204 response and does not report the received data.
+      operationId: referrer-sample
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReferrerError'
+      responses:
+        '204':
+          description: Successful completion
+        '400':
+          description: Validation error
+
+components:
+  schemas:
+    ReportsJson:
+      type: array
+      items:
+        type: object
+        properties:
+          age:
+            type: number
+          type:
+            type: string
+          url:
+            type: string
+          user_agent:
+            type: string
+          body:
+            type: object
+            properties:
+              documentURL:
+                type: string
+              referrer:
+                type: string
+              blockedURL:
+                type: string
+              effectiveDirective:
+                type: string
+              originalPolicy:
+                type: string
+              sourceFile:
+                type: string
+              sample:
+                type: string
+              disposition:
+                type: string
+              statusCode:
+                type: number
+              lineNumber:
+                type: number
+              columnNumber:
+                type: number
+
+    DOMEvent:
+      type: object
+      properties:
+        documentURL:
+          type: string
+        eventType:
+          type: string
+
+    JSError:
+      type: object
+      properties:
+        documentURL:
+          type: string
+        message:
+          type: string
+        jsURL:
+          type: string
+        lineNumber:
+          type: number
+        columnNumber:
+          type: number
+
+    ReferrerError:
+      type: object
+      properties:
+        documentURL:
+          type: string
+        referrer:
+          type: string

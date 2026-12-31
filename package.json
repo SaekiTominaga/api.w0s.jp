@@ -6,10 +6,12 @@
 		"stg": "tsx --watch --env-file=.env.development --env-file=.env.node-staging hono/src/app.ts",
 		"prebuild": "rimraf hono/dist tsconfig.tsbuildinfo",
 		"build": "tsc",
+		"build-docs": "redocly build-docs openapi.yaml -o docs/openapi.html",
 		"lint": "pnpm run /^lint:.*/",
 		"lint:html": "markuplint \"hono/src/**/*.tsx\"",
 		"lint:css": "stylelint -f verbose \"hono/src/**/*.tsx\"",
 		"lint:js": "oxlint",
+		"lint:openai": "redocly lint openapi.yaml",
 		"test": "node --experimental-test-coverage --env-file=.env.development --env-file=.env.node-test --import tsx --test \"hono/src/**/*.test.ts\""
 	},
 	"dependencies": {
@@ -26,6 +28,7 @@
 	"devDependencies": {
 		"@markuplint/jsx-parser": "=5.10.0",
 		"@markuplint/react-spec": "=5.10.0",
+		"@redocly/cli": "=2.99.0",
 		"@types/better-sqlite3": "=9.6.0",
 		"@types/node": "=26.6.6",
 		"@w0s/markuplint-config": "=4.1.0",
