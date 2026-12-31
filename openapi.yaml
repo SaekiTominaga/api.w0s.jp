@@ -5,7 +5,7 @@ info:
   summary: API for Use on my personal websites
   license:
     name: MIT
-    url: https://opensource.org/licenses/MIT
+    url: https://opensource.org/license/mit
   version: 1.0.0
 
 servers:
