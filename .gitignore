@@ -3,6 +3,6 @@
 .env.production
 *.tsbuildinfo
 
-/docs/
+/docs/openapi.html
 
 /hono/dist
