@@ -3,4 +3,6 @@
 .env.production
 *.tsbuildinfo
 
+/docs/
+
 /hono/dist

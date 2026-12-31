@@ -200,6 +200,9 @@ importers:
       '@markuplint/react-spec':
         specifier: '=5.10.0'
         version: 5.10.0
+      '@redocly/cli':
+        specifier: '=2.99.0'
+        version: 2.99.0
       '@types/better-sqlite3':
         specifier: '=9.6.0'
         version: 9.6.0
@@ -834,6 +837,11 @@ packages:
   '@oxlint/plugins@1.80.0':
     resolution: {integrity: sha512-QRgH1XqQEYNHa4f1vvPQ5fAdNdncHGIUG1ZWLlGIZHky3qwCEeAKYitZNbZMtaXtAQAAFFTOwqUfzESvimqZNA==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
+
+  '@redocly/cli@2.99.0':
+    resolution: {integrity: sha512-tnrYHg4coMQR1fecV8WSjEIM2Gn52buHZEZjooAeM0/3OzcLRpv30RwZF08bPT21fcMlVj4XjskfxYLcuPkR8A==}
+    engines: {node: '>=22.13.0', npm: '>=10'}
+    hasBin: true
 
   '@so-ric/colorspace@1.1.6':
     resolution: {integrity: sha512-/KiKkpHNOBgkFJwu9sh48LkHSMYGyuTcSFK/qMBdnOAlrRJzRSXAOFB5qwzaVQuDl8wAvHVMkaASQDReTahxuw==}
@@ -2022,6 +2030,8 @@ snapshots:
     optional: true
 
   '@oxlint/plugins@1.80.0': {}
+
+  '@redocly/cli@2.99.0': {}
 
   '@so-ric/colorspace@1.1.6':
     dependencies:
