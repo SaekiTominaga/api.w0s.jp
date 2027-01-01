@@ -6,12 +6,12 @@ info:
   license:
     name: MIT
     url: https://opensource.org/license/mit
-  version: 1.0.0
+  version: 1.0.1
 
 servers:
   - url: https://api.w0s.jp
 
-security: [{}]
+security: []
 
 paths:
   /report/csp:
