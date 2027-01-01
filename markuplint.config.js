@@ -9,10 +9,7 @@ export default {
 	},
 	overrideMode: 'merge',
 	overrides: {
-		'**/*.tsx': {
-			rules: {
-				'no-empty-palpable-content': false,
-			},
+		'hono/src/views/mail/*.tsx': {
 			nodeRules: [
 				{
 					selector: 'head',
