@@ -617,6 +617,10 @@ packages:
     resolution: {integrity: sha512-yXNcJGaKbFy0SFiQ/NZsiKXOyQefeTy3mER3SCP+vN4MnrVCrWV96xcWW2KtXiGKWGwkdc5DmD7a7RoRdk7V5A==}
     engines: {node: '>=24'}
 
+  '@markuplint/types@5.11.0':
+    resolution: {integrity: sha512-Cl1vO8IO3v8l2zYUTKUvJqKmEMPIzIfQDKyS1fPu8LIGdOMHC59SDCE81ZH1gj2CTiMW2/G1UKO/iWtc/uZb8Q==}
+    engines: {node: '>=24'}
+
   '@mdn/browser-compat-data@8.1.14':
     resolution: {integrity: sha512-nIUMIb8iiEJMU9B/gPRTn01WAgZ0xw1Ig6QHY/4FLe/J7WpwruAZfJXwtnI/iiHPoVsMgCuZEZzNv+uff4RBeA==}
 
@@ -2039,6 +2043,21 @@ snapshots:
       '@types/css-tree': 3.2.0
       '@types/debug': 4.1.13
       bcp-47: 3.0.1
+      css-tree: 3.2.1
+      debug: 4.4.3
+      language-subtag-registry: 0.4.2
+      leven: 4.1.0
+      type-fest: 6.0.3
+      whatwg-mimetype: 5.0.0
+    transitivePeerDependencies:
+      - supports-color
+
+  '@markuplint/types@5.11.0':
+    dependencies:
+      '@markuplint/shared': 5.9.0
+      '@types/css-tree': 3.2.0
+      '@types/debug': 4.1.13
+      bcp-47: 2.1.2
       css-tree: 3.2.1
       debug: 4.4.3
       language-subtag-registry: 0.4.2
