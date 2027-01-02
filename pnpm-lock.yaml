@@ -195,8 +195,8 @@ importers:
         version: 4.9.0
     devDependencies:
       '@markuplint/jsx-parser':
-        specifier: '=5.10.0'
-        version: 5.10.0(typescript@6.0.3)
+        specifier: '=5.11.0'
+        version: 5.11.0(typescript@6.0.3)
       '@markuplint/react-spec':
         specifier: '=5.10.0'
         version: 5.10.0
@@ -211,7 +211,7 @@ importers:
         version: 26.6.6
       '@w0s/markuplint-config':
         specifier: '=4.1.0'
-        version: 4.1.0(markuplint@5.11.0(@markuplint/jsx-parser@5.10.0(typescript@6.0.3)))
+        version: 4.1.0(markuplint@5.11.0(@markuplint/jsx-parser@5.11.0(typescript@6.0.3)))
       '@w0s/oxlint-config':
         specifier: '=1.0.9'
         version: 1.0.9(oxlint-plugin-safely-storage@1.0.2(@oxlint/plugins@1.80.0)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000)))(oxlint-tsgolint@7.1.2000)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000))
@@ -223,7 +223,7 @@ importers:
         version: 3.2.2(typescript@6.0.3)
       markuplint:
         specifier: '=5.11.0'
-        version: 5.11.0(@markuplint/jsx-parser@5.10.0(typescript@6.0.3))
+        version: 5.11.0(@markuplint/jsx-parser@5.11.0(typescript@6.0.3))
       oxfmt:
         specifier: '=0.83.0'
         version: 0.83.0
@@ -495,10 +495,6 @@ packages:
       '@markuplint/pretenders':
         optional: true
 
-  '@markuplint/html-parser@5.10.0':
-    resolution: {integrity: sha512-Lqf2f7vh3aTi9bgnngXYsUIL8qm9JSdZg5whIobGnDtqZNIb5CwyJH8UtJE+nmlHsfxqD8uOuCSBpD9RDyieCA==}
-    engines: {node: '>=24'}
-
   '@markuplint/html-parser@5.11.0':
     resolution: {integrity: sha512-WEmZWSAIoS25pDudbZri5EBVLX9VjOEEmU4YlXmQGqdnVJsEE3Rjw7uc0f3tXDAbZbxb5L6RssnHTX0qWNAPcA==}
     engines: {node: '>=24'}
@@ -511,8 +507,8 @@ packages:
     resolution: {integrity: sha512-3IBB7cZ44Iiz/22ONl1+bUf/r+o4iRfE5fTheHJgpd8gWCzYBdPnbF5VK69w3wpreZ40jsueOQrUDyLLOR8ueA==}
     engines: {node: '>=24'}
 
-  '@markuplint/jsx-parser@5.10.0':
-    resolution: {integrity: sha512-kPyvctAUc9/1O2/r6ZtR1HoR8v6JeGbUhuY2XP3kcSJzSrBzj4DgiIU6vHlpAfPMRlQUlaF9TPuh20tSrmHpqw==}
+  '@markuplint/jsx-parser@5.11.0':
+    resolution: {integrity: sha512-816jCppUxXOnbCcVe5mSdCBu+9TCXQsZPXqsAN5R8oApitaaqt6Xr6i8xo0twjx6Gk3CfEfpg2avZn/8GvZ2rw==}
     engines: {node: '>=24'}
 
   '@markuplint/ml-ast@5.10.0':
@@ -533,10 +529,6 @@ packages:
 
   '@markuplint/ml-spec@5.11.0':
     resolution: {integrity: sha512-D0GSItXmdZAfrJOMCV46Gx3kOl8w4rWX4qyCfQ7WC94eK20bRyDCYhy2BD9bU3/T8FFCz6z2NZlDx7VZLKIl8w==}
-    engines: {node: '>=24'}
-
-  '@markuplint/parser-utils@5.10.0':
-    resolution: {integrity: sha512-WOnArqcLk3N1WU2eNDwhkpyq1Cxbg7Pt7fFSzoNzH3+QfQsnodX+p5a/Ne0MjCTvdI7YnfFAYl5XdWCkD0KgIg==}
     engines: {node: '>=24'}
 
   '@markuplint/parser-utils@5.11.0':
@@ -1748,15 +1740,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@markuplint/html-parser@5.10.0':
-    dependencies:
-      '@markuplint/ml-ast': 5.10.0
-      '@markuplint/parser-utils': 5.10.0
-      parse5: 8.1.1
-      type-fest: 6.0.3
-    transitivePeerDependencies:
-      - supports-color
-
   '@markuplint/html-parser@5.11.0':
     dependencies:
       '@markuplint/ml-ast': 5.10.0
@@ -1774,11 +1757,11 @@ snapshots:
 
   '@markuplint/i18n@5.10.0': {}
 
-  '@markuplint/jsx-parser@5.10.0(typescript@6.0.3)':
+  '@markuplint/jsx-parser@5.11.0(typescript@6.0.3)':
     dependencies:
-      '@markuplint/html-parser': 5.10.0
+      '@markuplint/html-parser': 5.11.0
       '@markuplint/ml-ast': 5.10.0
-      '@markuplint/parser-utils': 5.10.0
+      '@markuplint/parser-utils': 5.11.0
       '@typescript-eslint/types': 8.75.0
       '@typescript-eslint/typescript-estree': 8.75.0(typescript@6.0.3)
     transitivePeerDependencies:
@@ -1836,18 +1819,6 @@ snapshots:
       '@markuplint/shared': 5.9.0
       '@markuplint/types': 5.11.0
       is-plain-object: 5.1.0
-      type-fest: 6.0.3
-    transitivePeerDependencies:
-      - supports-color
-
-  '@markuplint/parser-utils@5.10.0':
-    dependencies:
-      '@markuplint/ml-ast': 5.10.0
-      '@markuplint/ml-spec': 5.10.0
-      '@markuplint/shared': 5.9.0
-      '@markuplint/types': 5.10.0
-      debug: 4.4.3
-      espree: 11.2.0
       type-fest: 6.0.3
     transitivePeerDependencies:
       - supports-color
@@ -2135,9 +2106,9 @@ snapshots:
 
   '@w0s/env-value-type@2.0.2': {}
 
-  '@w0s/markuplint-config@4.1.0(markuplint@5.11.0(@markuplint/jsx-parser@5.10.0(typescript@6.0.3)))':
+  '@w0s/markuplint-config@4.1.0(markuplint@5.11.0(@markuplint/jsx-parser@5.11.0(typescript@6.0.3)))':
     dependencies:
-      markuplint: 5.11.0(@markuplint/jsx-parser@5.10.0(typescript@6.0.3))
+      markuplint: 5.11.0(@markuplint/jsx-parser@5.11.0(typescript@6.0.3))
 
   '@w0s/oxlint-config@1.0.9(oxlint-plugin-safely-storage@1.0.2(@oxlint/plugins@1.80.0)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000)))(oxlint-tsgolint@7.1.2000)(oxlint@1.98.0(oxlint-tsgolint@7.1.2000))':
     dependencies:
@@ -2421,7 +2392,7 @@ snapshots:
 
   lru-cache@11.5.2: {}
 
-  markuplint@5.11.0(@markuplint/jsx-parser@5.10.0(typescript@6.0.3)):
+  markuplint@5.11.0(@markuplint/jsx-parser@5.11.0(typescript@6.0.3)):
     dependencies:
       '@markuplint/cli-utils': 5.3.0
       '@markuplint/file-resolver': 5.11.0
@@ -2443,7 +2414,7 @@ snapshots:
       strip-ansi: 7.2.0
       type-fest: 6.0.3
     optionalDependencies:
-      '@markuplint/jsx-parser': 5.10.0(typescript@6.0.3)
+      '@markuplint/jsx-parser': 5.11.0(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
 
