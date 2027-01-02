@@ -27,7 +27,7 @@
 	},
 	"devDependencies": {
 		"@markuplint/jsx-parser": "=5.10.0",
-		"@markuplint/react-spec": "=5.10.0",
+		"@markuplint/react-spec": "=5.11.0",
 		"@redocly/cli": "=2.99.0",
 		"@types/better-sqlite3": "=9.6.0",
 		"@types/node": "=26.6.6",

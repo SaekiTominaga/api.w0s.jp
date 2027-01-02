@@ -198,8 +198,8 @@ importers:
         specifier: '=5.10.0'
         version: 5.10.0(typescript@6.0.3)
       '@markuplint/react-spec':
-        specifier: '=5.10.0'
-        version: 5.10.0
+        specifier: '=5.11.0'
+        version: 5.11.0
       '@redocly/cli':
         specifier: '=2.99.0'
         version: 2.99.0
@@ -543,8 +543,8 @@ packages:
     resolution: {integrity: sha512-Kzi56cWpqO3MQRCOAXIT2cq7muCmk5H/c//2lh4tyjUqKTejoU70N+VaiSdQOFI8hUgMpEUFSUIJDBjV503X7A==}
     engines: {node: '>=24'}
 
-  '@markuplint/react-spec@5.10.0':
-    resolution: {integrity: sha512-2jfM5EHDCT/ERd1/o4BP2ZzoN1AW2DLQjzJ3dpG3l3zT0PuDLnr7NLWstZUDT/yOvI7S67yLgN1hWasc2wTSZA==}
+  '@markuplint/react-spec@5.11.0':
+    resolution: {integrity: sha512-dO8pDppy652qiV8P6/bXqqcTtyWOlRVyk/7d00rwpB9u9dhwYA45mWrUdCcYuGKmxWu/Ribh6E02o861KcrgXA==}
     engines: {node: '>=24'}
 
   '@markuplint/rules@5.11.0':
@@ -1864,9 +1864,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@markuplint/react-spec@5.10.0':
+  '@markuplint/react-spec@5.11.0':
     dependencies:
-      '@markuplint/ml-spec': 5.10.0
+      '@markuplint/ml-spec': 5.11.0
     transitivePeerDependencies:
       - supports-color
 
